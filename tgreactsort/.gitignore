@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+
+# Telegram session (contains auth tokens — never commit)
+*.session
+*.session-journal
+
+# API credentials
+config.json
+bot_config.json
+bot_prefs.json
+dialogs_cache.json
+
+# PID files
+*.pid
+
+# Generated data
+data/
+
+# Logs
+*.log
+
+# Web viewer registry
+files.json
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/

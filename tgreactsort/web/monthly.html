@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Telegram 訊息排行榜</title>
+    <link rel="stylesheet" href="/monthly.css">
+    <script src="/monthly.js" defer></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="header">
+            <div class="brand"><span class="brand-mark" aria-hidden="true">➤</span><div><h1>Telegram 訊息排行榜</h1><p>選擇聊天室、時間範圍與表情反應</p></div></div>
+            <div class="connection" id="connection" role="status">連線中…</div>
+        </header>
+        <section class="panel auth-panel" id="authPanel" hidden aria-labelledby="authTitle">
+            <h2 id="authTitle">登入 Telegram</h2>
+            <p id="authPrompt"></p>
+            <form id="authForm"><div id="authFields"></div><button type="submit" class="primary" id="authSubmit">繼續</button></form>
+            <p id="authError" role="alert"></p>
+        </section>
+        <section class="panel filters" aria-label="排行榜條件">
+            <div class="field chat-field">
+                <label for="chat">群組／頻道 <span id="chatCount"></span></label>
+                <div class="control-row"><select id="chat" disabled><option value="">載入聊天室中…</option></select><button id="reloadChats" class="icon-button" title="更新聊天室清單" aria-label="更新聊天室清單">↻</button></div>
+            </div>
+            <div class="field"><label for="month">截止月份</label><div class="month-pickers"><select id="year" aria-label="年份"></select><select id="month" aria-label="月份"></select></div></div>
+            <div class="field"><label for="period">時間範圍</label><select id="period"><option value="1">1 個月</option><option value="6">6 個月</option><option value="12">1 年</option><option value="24">2 年</option><option value="36">3 年</option><option value="0">全部歷史</option></select></div>
+            <div class="field"><label for="emoji">表情符號</label><select id="emoji"><option value="">全部反應</option></select></div>
+            <button id="refresh" class="primary" disabled>更新資料</button>
+        </section>
+        <div class="query-status"><div class="status" id="status" role="status" aria-live="polite">請先選擇群組或頻道。</div><button id="cancel" class="secondary" hidden>取消擷取</button></div>
+        <section id="stats" class="stats" hidden>
+            <article><span>已讀取訊息</span><strong id="scanned">0</strong></article>
+            <article><span>有反應的訊息</span><strong id="reacted">0</strong></article>
+            <article><span>符合表情的訊息</span><strong id="matches">0</strong></article>
+            <article><span>單則最高反應</span><strong id="highest">0</strong></article>
+        </section>
+        <section class="panel results" aria-labelledby="rankingTitle">
+            <div class="results-header"><div><h2 id="rankingTitle">訊息排行榜</h2><p id="resultCaption">選擇聊天室後，即可自動擷取並排序。</p></div><button id="export" class="secondary" disabled>匯出 CSV</button></div>
+            <div class="empty" id="empty"><span class="empty-icon" aria-hidden="true">❤️</span><p>尚未查詢</p></div>
+            <ol id="ranking" class="ranking" hidden></ol>
+            <nav id="pagination" class="pagination" aria-label="排行榜分頁" hidden><button id="previous" class="secondary">上一頁</button><span id="pageInfo"></span><button id="next" class="secondary">下一頁</button></nav>
+        </section>
+        <footer>以訊息發布時間為準，顯示擷取當下的累積反應數。所有資料均在本機處理。</footer>
+    </main>
+</body>
+</html>

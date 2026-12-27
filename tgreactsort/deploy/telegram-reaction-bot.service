@@ -1,0 +1,18 @@
+[Unit]
+Description=Telegram Reaction Rankings Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 請將以下 User 與路徑改成你小電腦上的實際使用者與目錄
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/tgreactsort
+ExecStart=/home/YOUR_USER/tgreactsort/.venv/bin/python /home/YOUR_USER/tgreactsort/telegram_bot.py --data-dir /home/YOUR_USER/tgreactsort
+Restart=always
+RestartSec=10
+UMask=0077
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

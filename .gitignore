@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Credentials, Telegram sessions, and private user data (NEVER commit)
+.env
+*.session
+*.session-journal
+config.json
+bot_config.json
+bot_prefs.json
+dialogs_cache.json
+files.json
+tgreactsort/data/
+
+# Runtime logs & PID files
+*.log
+*.pid
+
+# Local build outputs, binaries, and personal archives (distributed via GitHub Releases)
+dist/
+archive/
+mac-app/backend-dist/
+mac-app/pyinstaller/
+mac-app/native/TelegramRankings
+mac-app/native/link-tests
+mac-app/native/verify-open
